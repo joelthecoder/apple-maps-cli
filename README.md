@@ -215,6 +215,7 @@ The two exchange one JSON request and response over pipes.
 
 ```sh
 make help
+make ci
 make check
 make build
 make smoke
@@ -230,6 +231,20 @@ against the schema. All library writes in these tests use disposable stores.
 `make fixture` builds a separate signed test bridge that requires a synthetic
 store path. See [the integration tests](tests/cli.py) for its use.
 `make verify` checks installed signatures and runs the offline doctor.
+
+### Continuous integration
+
+[GitHub Actions](.github/workflows/ci.yml) runs `make ci` in one Ubuntu job
+for code and build changes on `master` and pull requests targeting it.
+Documentation and artwork alone skip CI. New runs cancel older ones on the
+same ref. The job reuses Cargo builds for the same toolchain and dependencies.
+
+The portable checks cover Rust formatting, Clippy, unit tests, Swift parsing
+and formatting, and CLI tests with a simulated Maps bridge. Run `make check`
+on a supported Mac for native compilation, signing and Core Data tests. No
+signing credentials or personal Maps library are needed on GitHub.
+
+### References
 
 The native implementation builds on Cupertino's
 [Maps research](https://github.com/mgcrea/cupertino/blob/main/docs/maps.md)

@@ -6,7 +6,9 @@ BRIDGE := $(BIN)-bridge
 SWIFT := xcrun swiftc -parse-as-library -warnings-as-errors -target "$$(uname -m)-apple-macosx26.0"
 FIXTURE := target/fixture/libexec/apple-maps/apple-maps-bridge
 export CARGO_TARGET_DIR := $(CURDIR)/target
-RUNNER := CARGO_TARGET_$(shell rustc -vV | awk '/^host:/ {print toupper($$2)}' | tr - _)_RUNNER
+ifeq ($(shell uname -s),Darwin)
+RUNNER := CARGO_TARGET_$(shell rustc -vV | awk '/^host:/ {print toupper($$2)}' | tr - _)_RUNNER=./scripts/test-runner.sh
+endif
 
 .PHONY: help all build check lint format test install verify smoke
 help: ## Show make targets
@@ -26,10 +28,21 @@ format: ## Format Rust and Swift
 lint: ## Check formatting and lint
 	cargo fmt --check
 	cargo clippy --locked --all-targets -- -D warnings
-	xcrun swift format lint --strict native/*.swift tests/*.swift
+	swift format lint --strict native/*.swift tests/*.swift
 
-test: target/maps-library-tests ## Run signed tests with isolated fixtures
-	$(RUNNER)=./scripts/test-runner.sh cargo test --locked
+.PHONY: ci rust-test
+rust-test: ## Run the Rust tests with synthetic data
+	$(RUNNER) cargo test --locked
+
+ci: lint rust-test ## Check Swift syntax and run portable CLI tests
+	swiftc -frontend -parse native/*.swift tests/*.swift
+	cargo build --locked
+ifeq ($(shell uname -s),Darwin)
+	sh scripts/sign.sh target/debug/apple-maps
+endif
+	python3 tests/cli.py target/debug/apple-maps --portable
+
+test: rust-test target/maps-library-tests ## Run signed tests with isolated fixtures
 	target/maps-library-tests
 
 target/maps-library-tests: native/MapsLibrary.swift tests/MapsLibraryTests.swift

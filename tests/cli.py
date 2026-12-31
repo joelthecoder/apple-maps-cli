@@ -1,4 +1,4 @@
-"""Black-box checks of the signed executable. No live library or Maps UI."""
+"""Black-box checks of the CLI. No live library or Maps UI."""
 import json
 import os
 from pathlib import Path
@@ -145,11 +145,12 @@ def native(live):
         print("Verified native actions and listings against a disposable Core Data store.")
 
 
-def check():
+def check(portable):
     assert json.loads(run("schema")) == SCHEMA
-    assert record("doctor")["available"]
-    assert json.loads(run("doctor", "--pretty"))["source"] == "mapkit"
-    assert record("reverse", "91,0", code=1)["error"]
+    if not portable:
+        assert record("doctor")["available"]
+        assert json.loads(run("doctor", "--pretty"))["source"] == "mapkit"
+        assert record("reverse", "91,0", code=1)["error"]
     for command in ("search show geocode reverse directions eta open save star "
                     "unstar remove list doctor schema").split():
         assert "Usage:" in run(command, "--help")
@@ -165,8 +166,10 @@ def check():
 if __name__ == "__main__":
     if not __debug__:
         sys.exit("Remove PYTHONOPTIMIZE to run assertions")
+    portable = "--portable" in sys.argv
     if "--live" in sys.argv:
         smoke()
     else:
-        check()
-    native("--live" in sys.argv)
+        check(portable)
+    if not portable:
+        native("--live" in sys.argv)
