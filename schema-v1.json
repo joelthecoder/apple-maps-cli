@@ -1,0 +1,175 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "apple-maps v1",
+  "description": "One result per command. JSON Lines keeps one array member per record. Runtime errors go to stderr.",
+  "type": "object",
+  "required": ["schemaVersion"],
+  "properties": {
+    "schemaVersion": { "const": 1 },
+    "command": { "type": "string" },
+    "source": { "enum": ["mapkit", "local", "mapsSync", "handoff"] }
+  },
+  "oneOf": [
+    {
+      "required": ["error"],
+      "properties": { "error": { "type": "string" } },
+      "not": { "required": ["command"] }
+    },
+    {
+      "required": ["command", "source"],
+      "oneOf": [
+        {
+          "properties": {
+            "source": { "const": "mapkit" },
+            "command": { "enum": ["search", "show", "geocode", "reverse"] },
+            "places": { "type": "array", "items": { "$ref": "#/$defs/place" } }
+          },
+          "required": ["places"]
+        },
+        {
+          "properties": {
+            "source": { "const": "mapkit" },
+            "command": { "enum": ["directions", "eta"] },
+            "from": { "$ref": "#/$defs/place" },
+            "to": { "$ref": "#/$defs/place" },
+            "mode": { "enum": ["driving", "walking", "transit"] },
+            "distanceMeters": { "type": "number", "minimum": 0 },
+            "durationSeconds": { "type": "number", "minimum": 0 },
+            "steps": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": ["instruction", "distanceMeters"],
+                "properties": {
+                  "instruction": { "type": "string" },
+                  "distanceMeters": { "type": "number", "minimum": 0 }
+                }
+              }
+            }
+          },
+          "required": ["from", "to", "mode", "distanceMeters", "durationSeconds"],
+          "if": { "properties": { "command": { "const": "directions" } } },
+          "then": { "required": ["steps"], "properties": { "mode": { "enum": ["driving", "walking"] } } }
+        },
+        {
+          "properties": {
+            "source": { "const": "mapkit" },
+            "command": { "const": "open" },
+            "opened": { "const": true },
+            "place": { "$ref": "#/$defs/place" }
+          },
+          "required": ["opened", "place"]
+        },
+        {
+          "properties": {
+            "source": { "const": "mapkit" },
+            "command": { "const": "doctor" },
+            "available": { "const": true },
+            "version": { "type": "string" },
+            "nativeModelSupported": { "type": "boolean" },
+            "probe": { "$ref": "#/$defs/place" }
+          },
+          "required": ["available", "version"]
+        },
+        {
+          "properties": {
+            "command": { "const": "list" },
+            "source": { "enum": ["local", "mapsSync"] },
+            "kind": { "enum": ["saved", "favorites", "guides", "recents"] },
+            "items": { "type": "array" }
+          },
+          "required": ["kind", "items"],
+          "if": { "properties": { "source": { "const": "local" } } },
+          "then": {
+            "properties": {
+              "kind": { "enum": ["saved", "favorites"] },
+              "items": { "items": { "$ref": "#/$defs/local" } }
+            }
+          },
+          "else": {
+            "if": { "properties": { "kind": { "const": "guides" } } },
+            "then": { "properties": { "items": { "items": { "$ref": "#/$defs/guide" } } } },
+            "else": { "properties": { "items": { "items": { "$ref": "#/$defs/entry" } } } }
+          }
+        },
+        {
+          "properties": {
+            "command": { "enum": ["save", "star", "unstar", "remove"] },
+            "source": { "const": "local" },
+            "changed": { "type": "boolean" },
+            "place": { "$ref": "#/$defs/local" }
+          },
+          "required": ["place", "changed"]
+        },
+        {
+          "properties": {
+            "command": { "enum": ["save", "star", "unstar", "remove"] },
+            "source": { "const": "mapsSync" },
+            "kind": { "enum": ["saved", "favorites"] },
+            "place": { "$ref": "#/$defs/place", "required": ["id"] },
+            "changed": { "type": "boolean" },
+            "status": { "enum": ["alreadyPresent", "verified"] }
+          },
+          "required": ["kind", "place", "changed", "status"]
+        },
+        {
+          "properties": {
+            "command": { "enum": ["save", "star", "unstar", "remove"] },
+            "source": { "const": "handoff" },
+            "kind": { "enum": ["saved", "favorites"] },
+            "place": { "$ref": "#/$defs/place", "required": ["id"] },
+            "opened": { "type": "boolean" },
+            "status": { "enum": ["pending", "alreadyPresent", "verified"] },
+            "instruction": { "type": "string" },
+            "matchedBy": { "enum": ["muid", "nameAndCoordinates"] }
+          },
+          "required": ["kind", "place", "opened", "status"],
+          "if": { "properties": { "status": { "const": "pending" } } },
+          "then": { "required": ["instruction"], "properties": { "opened": { "const": true } } },
+          "else": { "required": ["matchedBy"], "properties": { "command": { "enum": ["save", "star"] } } }
+        }
+      ]
+    }
+  ],
+  "$defs": {
+    "entry": {
+      "type": "object",
+      "required": ["name"],
+      "properties": {
+        "name": { "type": "string" },
+        "address": { "type": "string" },
+        "id": { "type": "string" },
+        "storeId": { "type": "string", "description": "Native record UUID, not a Place ID" },
+        "muid": { "type": "string", "pattern": "^[0-9]+$" },
+        "latitude": { "type": "number", "minimum": -90, "maximum": 90 },
+        "longitude": { "type": "number", "minimum": -180, "maximum": 180 }
+      }
+    },
+    "place": {
+      "$ref": "#/$defs/entry",
+      "required": ["latitude", "longitude"],
+      "properties": {
+        "id": { "type": "string", "description": "Apple Place ID, if available" },
+        "url": { "type": "string" },
+        "website": { "type": "string" },
+        "phone": { "type": "string" },
+        "category": { "type": "string" }
+      }
+    },
+    "local": {
+      "$ref": "#/$defs/place",
+      "required": ["id", "favorite"],
+      "properties": { "favorite": { "type": "boolean" } }
+    },
+    "guide": {
+      "type": "object",
+      "required": ["name", "placesCount", "places"],
+      "properties": {
+        "name": { "type": "string" },
+        "storeId": { "type": "string" },
+        "placesCount": { "type": "integer", "minimum": 0 },
+        "places": { "type": "array", "items": { "$ref": "#/$defs/entry" } }
+      }
+    }
+  }
+}

@@ -1,0 +1,110 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+     viewBox="0 0 1024 1024" role="img" aria-labelledby="title desc">
+  <title id="title">apple-maps-cli</title>
+  <desc id="desc">A polished coral pin above a folded green map with a blue river and ivory streets.</desc>
+  <defs>
+    <path id="map" d="M116 489Q122 457 154 446L367 369Q386 362 405 369L633 446Q650 452 668 446L842 385Q894 367 904 421L990 786Q999 827 961 841L713 933Q684 944 656 935L359 842Q336 835 313 844L92 925Q26 949 38 880Z"/>
+    <clipPath id="sheet"><use xlink:href="#map"/></clipPath>
+    <linearGradient id="edge" x2=".18" y2="1">
+      <stop stop-color="#18B694"/>
+      <stop offset=".68" stop-color="#077E9B"/>
+      <stop offset="1" stop-color="#035682"/>
+    </linearGradient>
+    <linearGradient id="land" x1=".15" y1="0" x2=".62" y2="1">
+      <stop stop-color="#CEFF73"/>
+      <stop offset=".35" stop-color="#6CE96F"/>
+      <stop offset=".72" stop-color="#26CB82"/>
+      <stop offset="1" stop-color="#00A38E"/>
+    </linearGradient>
+    <linearGradient id="water" x1=".83" y1=".05" x2=".16" y2="1">
+      <stop stop-color="#0385E4"/>
+      <stop offset=".32" stop-color="#40DEFF"/>
+      <stop offset=".73" stop-color="#20BDFC"/>
+      <stop offset="1" stop-color="#0961DD"/>
+    </linearGradient>
+    <linearGradient id="valley" x1="365" y1="0" x2="669" y2="-18" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#044C89" stop-opacity=".29"/>
+      <stop offset=".55" stop-color="#074E83" stop-opacity=".17"/>
+      <stop offset="1" stop-color="#003266" stop-opacity=".42"/>
+    </linearGradient>
+    <linearGradient id="right" x1="665" y1="650" x2="971" y2="603" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#EBFFDD" stop-opacity=".56"/>
+      <stop offset=".32" stop-color="#DBFFBB" stop-opacity=".19"/>
+      <stop offset="1" stop-color="#75F7F7" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="trim" x2=".33" y2="1">
+      <stop stop-color="#FAFFDB"/>
+      <stop offset=".54" stop-color="#DAFFFF" stop-opacity=".52"/>
+      <stop offset="1" stop-color="#A3F7FF"/>
+    </linearGradient>
+    <radialGradient id="shade">
+      <stop stop-color="#002453" stop-opacity=".8"/>
+      <stop offset=".5" stop-color="#003661" stop-opacity=".39"/>
+      <stop offset="1" stop-color="#063765" stop-opacity="0"/>
+    </radialGradient>
+    <path id="pin" d="M512 42C370 42 262 149 262 288C262 410 377 545 486 665Q512 692 538 665C647 545 762 410 762 288C762 149 654 42 512 42Z"/>
+    <linearGradient id="lip" x2=".28" y2="1">
+      <stop stop-color="#F65D46"/>
+      <stop offset=".63" stop-color="#CD123F"/>
+      <stop offset="1" stop-color="#961443"/>
+    </linearGradient>
+    <radialGradient id="coral" cx=".35" cy=".12" r=".88">
+      <stop stop-color="#FFA377"/>
+      <stop offset=".33" stop-color="#FF6852"/>
+      <stop offset=".63" stop-color="#FF393C"/>
+      <stop offset=".88" stop-color="#F61441"/>
+      <stop offset="1" stop-color="#D70943"/>
+    </radialGradient>
+    <linearGradient id="rim" x1=".23" y1=".04" x2=".55" y2="1">
+      <stop stop-color="#FFEDD0"/>
+      <stop offset=".36" stop-color="#FF9471"/>
+      <stop offset=".71" stop-color="#FF454E"/>
+      <stop offset="1" stop-color="#FFA081"/>
+    </linearGradient>
+    <linearGradient id="gloss" x1="0" y1="0" x2=".28" y2="1">
+      <stop stop-color="#FFF9DB" stop-opacity=".84"/>
+      <stop offset=".55" stop-color="#FFE6C0" stop-opacity=".24"/>
+      <stop offset="1" stop-color="#FFBC95" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="well" x2=".12" y2="1">
+      <stop stop-color="#B40A36"/>
+      <stop offset=".43" stop-color="#E62437"/>
+      <stop offset=".83" stop-color="#FF9680"/>
+      <stop offset="1" stop-color="#FFDCB2"/>
+    </linearGradient>
+    <radialGradient id="pearl" cx=".43" cy=".69" r=".75">
+      <stop stop-color="#FFF"/>
+      <stop offset=".58" stop-color="#F7FDFF"/>
+      <stop offset=".85" stop-color="#D2E6F9"/>
+      <stop offset="1" stop-color="#9DB9DE"/>
+    </radialGradient>
+  </defs>
+
+  <!-- The front edge follows the folds of the sheet. -->
+  <use xlink:href="#map" y="28" fill="url(#edge)" stroke="#075982" stroke-width="8"/>
+  <g clip-path="url(#sheet)">
+    <use xlink:href="#map" fill="url(#land)"/>
+    <path d="M0 716L210 640L263 896L0 995Z" fill="#0AA989"/>
+    <path d="M673 736L1024 595V950L698 991Z" fill="#A0EF58"/>
+    <path d="M750 380C768 544 747 592 660 647C557 709 465 666 375 716C317 764 315 848 272 985L442 1011C460 873 481 837 571 817C672 794 739 809 824 716C949 592 960 479 970 344Z"
+          fill="url(#water)" stroke="#C6FFFF" stroke-width="13"/>
+    <g fill="none" stroke="#FFFDE2">
+      <path d="M36 705L365 586L669 692L996 566" stroke-width="62"/>
+      <path d="M158 382L258 878M758 653L895 918" stroke-width="44"/>
+    </g>
+    <path d="M386 363L650 444L684 952L336 842Z" fill="url(#valley)"/>
+    <path d="M650 444L684 952L1024 864V316Z" fill="url(#right)"/>
+    <path d="M386 363L336 842M650 444L684 952" fill="none" stroke="#ECFFFB" stroke-opacity=".64" stroke-width="9"/>
+    <use xlink:href="#map" fill="none" stroke="url(#trim)" stroke-width="25"/>
+    <ellipse cx="514" cy="702" rx="150" ry="50" fill="url(#shade)"/>
+    <ellipse cx="512" cy="704" rx="80" ry="25" fill="url(#shade)"/>
+  </g>
+
+  <!-- A deep red edge, a warm face and a cool recessed center. -->
+  <use xlink:href="#pin" y="19" fill="url(#lip)" stroke="#B1173A" stroke-width="9"/>
+  <use xlink:href="#pin" fill="url(#coral)" stroke="url(#rim)" stroke-width="11"/>
+  <path d="M290 296C280 150 403 48 534 62C619 71 690 122 715 187C625 119 375 186 290 296Z" fill="url(#gloss)"/>
+  <path d="M317 198Q355 108 455 86" fill="none" stroke="#FFFAE4" stroke-opacity=".78" stroke-width="13" stroke-linecap="round"/>
+  <circle cx="512" cy="283" r="125" fill="url(#well)"/>
+  <circle cx="512" cy="286" r="107" fill="url(#pearl)"/>
+</svg>
